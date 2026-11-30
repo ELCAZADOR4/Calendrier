@@ -230,7 +230,7 @@ const gifts = [
     "Vingt-quatre cases plus tard, il me reste encore tellement de choses à te dire. Merci d’être à mes côtés. J’espère que ce petit calendrier t’a fait sourire. Je t’aime et j’ai hâte de vivre la suite de notre histoire avec toi. Joyeux Noël !"
   ]
 ];
-const order = [7,18,3,14,22,1,11,9,20,5,16,2,23,12,8,19,4,15,21,6,13,10,17,24];
+const order = Array.from({ length: 24 }, (_, i) => i + 1);
 const $ = s=>document.querySelector(s);
 const calendar = $('#calendar'), dialog = $('#giftDialog');
 const key = 'avent-lily-'+YEAR;
