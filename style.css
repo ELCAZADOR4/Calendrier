@@ -1,1 +1,96 @@
 :root{color-scheme:dark;--forest:#163b2b;--cream:#fff5e3;--gold:#e8c67d;--rose:#e8a7a5;--muted:#e0e8e0}*{box-sizing:border-box}body{margin:0;color:var(--cream);background:radial-gradient(ellipse at 50% 0%,#315d44 0%,#163628 45%,#10271e 100%);font-family:system-ui,-apple-system,sans-serif;min-height:100vh}main{max-width:880px;margin:auto;padding:36px 22px 24px;position:relative}header{text-align:center;padding:24px 0 42px}.eyebrow{font-size:.68rem;letter-spacing:.18em;color:var(--gold);font-weight:700}.eyebrow span{padding:0 6px}.ornament{display:grid;place-items:center;border:1px solid #e5c18180;border-radius:50%;width:58px;height:58px;margin:27px auto 16px;font-size:36px;color:#c7e4ff;box-shadow:0 0 40px #e5c18118}h1,h2{font-family:Georgia,serif;font-weight:400}h1{font-size:clamp(2.8rem,8vw,5.6rem);line-height:.98;margin:0;letter-spacing:-.055em}h1 em{color:#c7e4ff;font-weight:400}header p{max-width:430px;line-height:1.75;color:var(--muted);margin:24px auto 30px;font-size:.95rem}.anniversary{font-size:.82rem;color:#c7e4ff;margin:0 auto 25px;letter-spacing:.04em}.status{max-width:430px;margin:auto;display:flex;justify-content:space-between;font-size:.76rem;gap:12px;color:var(--gold);text-align:left}.track{height:5px;border-radius:9px;background:#ffffff16;max-width:430px;margin:10px auto 0;overflow:hidden}.track div{height:100%;width:0;background:linear-gradient(90deg,var(--rose),var(--gold));transition:width .5s}.sectionhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}.sectionhead h2{font-size:1.7rem;margin:0}.sectionhead span{font-size:.72rem;color:var(--gold)}.calendar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.door{position:relative;isolation:isolate;overflow:hidden;min-height:120px;aspect-ratio:1.1;border-radius:13px;border:1px solid #e5c18138;color:var(--cream);background:linear-gradient(145deg,#305942,#193a2b);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transition:transform .2s,box-shadow .2s,border-color .2s;font-family:inherit}.door:nth-child(4n+2),.door:nth-child(4n+3){background:linear-gradient(145deg,#8c3138,#571d28)}.door:nth-child(5n){background:linear-gradient(145deg,#315a83,#203b5a)}.door[data-day='14']{border:2px solid #e8c67d;background:linear-gradient(145deg,#315e8b,#193653)}.door[data-day='24']{background:linear-gradient(145deg,#8c3437,#5a232c);border:2px solid #e8c67d}.door::before{content:'';position:absolute;inset:7px;border:1px solid #e5c18130;border-radius:8px;z-index:-1}.door::after{content:'✦';position:absolute;right:13px;top:10px;font-size:10px;color:var(--gold);opacity:.6}.door.locked{cursor:not-allowed;color:#d4d7cb}.door.available{border:1px solid var(--gold);box-shadow:0 0 23px #e5c18125}.door.opened{box-shadow:inset 0 0 0 2px #e8c67d70}.door:not(.locked):hover{transform:translateY(-4px);box-shadow:0 12px 25px #0003}.door:focus-visible,button:focus-visible{outline:2px solid #ffdc98;outline-offset:3px}.num{font-family:Georgia,serif;font-size:clamp(1.7rem,5vw,3rem);line-height:1}.symbol{font-size:1.15rem}.door small{font-size:.67rem;color:#ddd5bf}.note{min-height:1.4em;font-size:.85rem;text-align:center;color:var(--gold);line-height:1.5}footer{text-align:center;padding:25px 0 12px;color:var(--muted);font-family:Georgia,serif;font-size:1.05rem;line-height:1.9}footer span{color:var(--rose)}footer small{font:.7rem system-ui;letter-spacing:.08em}dialog{border:1px solid #dfb97d;background:#fff2de;color:#492d30;border-radius:23px;width:min(90vw,440px);padding:40px 25px 29px;text-align:center;box-shadow:0 20px 100px #0006;max-height:88dvh;overflow:auto}dialog[open]{animation:appear .32s ease-out}dialog::backdrop{background:#101f1cbb;backdrop-filter:blur(5px)}dialog .eyebrow{color:#8f5e43}dialog h2{font-size:2rem;margin:14px 0}dialog p{line-height:1.7;margin:12px 0 26px;color:#614447;white-space:pre-line}.modal-art{font-size:3.6rem;margin:0 0 15px}.close{position:absolute;right:13px;top:9px;border:0;background:transparent;color:#614447;font-size:28px;cursor:pointer}.action{border:0;border-radius:30px;background:#28463d;color:#fff4df;font-weight:700;font-size:.84rem;padding:13px 20px;cursor:pointer}.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}.flake{position:absolute;top:-20px;color:#fff8e6;opacity:.5;animation:fall linear infinite}@keyframes fall{to{transform:translate(40px,110vh) rotate(150deg)}}@keyframes appear{from{opacity:0;transform:translateY(15px) scale(.96)}to{opacity:1;transform:none}}#giftExtra:not(:empty){margin:0 0 20px}#giftExtra h3{font-size:1rem;font-weight:650}#giftExtra p.feedback{margin:12px 0;font-size:.86rem;min-height:1.4em}.game-options{display:grid;gap:8px}.game-button{border:1px solid #c6b089;border-radius:10px;background:#fffaf0;color:#3a4249;min-height:44px;padding:8px 12px;font:inherit;cursor:pointer}.game-button:hover:not(:disabled){background:#e2edf8}.game-button:disabled{opacity:.6;cursor:default}.memory{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.memory .game-button{aspect-ratio:1;font-size:1.45rem;background:#e2edf8}.memory .game-button:disabled{opacity:1;background:#d5e8d8}.riddle{display:flex;flex-wrap:wrap;gap:8px}.riddle input{min-width:0;flex:1;background:#fffaf0;color:#492d30;border:1px solid #c6b089;border-radius:8px;padding:10px;font:inherit}.souvenir{width:100%;max-height:260px;object-fit:contain;border-radius:12px;background:#e2edf8}.photo-placeholder{border:1px dashed #7d9bb3;border-radius:12px;padding:28px 12px;background:#e4edf5;color:#365b7b}.coupon{padding:20px;border:2px dashed #b78a46;background:#fffaec;border-radius:10px;font-family:Georgia,serif;color:#36533e}.arena{position:relative;height:155px;border-radius:12px;background:#dcebf7;overflow:hidden}.catch-flake{position:absolute;width:44px;height:44px;padding:0;color:#20557e;font-size:1.6rem;border-color:#94b1c9}.capsule-input{width:100%;resize:vertical;min-height:110px;border:1px solid #c6b089;border-radius:12px;background:#fffaf0;color:#492d30;padding:12px;font:inherit;margin-bottom:10px}.capsule-note{font-size:.75rem!important;margin:8px 0!important}@media(max-width:550px){main{padding:20px 14px}header{padding-bottom:32px}.calendar{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.door{min-height:105px;aspect-ratio:1}.sectionhead h2{font-size:1.4rem}.sectionhead span{font-size:.64rem}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.snow{display:none}}
+
+/* Sapin de Noël : 14 demi-colonnes pour centrer chaque rangée. */
+.calendar {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto 18px;
+  padding: 52px 0 12px;
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  grid-template-rows: repeat(7, clamp(56px, 12.5vw, 94px));
+  column-gap: 0;
+  row-gap: clamp(5px, 1.1vw, 10px);
+}
+.calendar::before {
+  content: '★';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #ffda80;
+  font-size: 43px;
+  line-height: 1;
+  text-shadow: 0 0 8px #f7c568, 0 0 26px #e8c67d80;
+  pointer-events: none;
+}
+.calendar::after {
+  content: '';
+  position: absolute;
+  inset: 44px 0 0;
+  z-index: -1;
+  background: linear-gradient(160deg, #34684b55, #163e2e33);
+  clip-path: polygon(50% 0, 68% 28%, 62% 28%, 83% 48%, 75% 48%, 100% 72%, 57% 72%, 57% 100%, 43% 100%, 43% 72%, 0 72%, 25% 48%, 17% 48%, 38% 28%, 32% 28%);
+  pointer-events: none;
+}
+.calendar .door {
+  min-width: 0;
+  min-height: 0;
+  width: auto;
+  height: 100%;
+  aspect-ratio: auto;
+  margin-inline: clamp(2px, .7vw, 5px);
+  padding: 4px 1px;
+  border-radius: clamp(8px, 1.6vw, 16px);
+  gap: 3px;
+  box-shadow: 0 4px 12px #081c1733;
+}
+.calendar .door::before { inset: 4px; border-radius: 6px; }
+.calendar .door::after { top: 6px; right: 7px; font-size: 8px; }
+.calendar .num { font-size: clamp(1.05rem, 3.9vw, 2.45rem); }
+.calendar .symbol { font-size: clamp(.74rem, 2vw, 1.1rem); }
+.calendar .door small { font-size: clamp(.55rem, 1.2vw, .65rem); line-height: 1; }
+.calendar .door[data-day='23'] {
+  background: linear-gradient(145deg, #855636, #4c3021);
+  border-color: #e8c67d77;
+}
+.calendar .door[data-day='24'] {
+  background: linear-gradient(145deg, #a23e3d, #651c2b);
+  border: 2px solid #e8c67d;
+  box-shadow: 0 0 24px #e8c67d22;
+}
+.calendar .door.available { border-color: #f0cd88; box-shadow: 0 0 19px #e8c67d44; }
+.calendar .door.opened { box-shadow: inset 0 0 0 2px #e8c67d88; }
+@media (max-width: 520px) {
+  .calendar { padding-top: 44px; }
+  .calendar::before { font-size: 35px; }
+  .calendar .door small { display: none; }
+  .calendar .door::after { display: none; }
+  .calendar .door::before { inset: 3px; }
+}
+.calendar .door[data-day='1'] { grid-column: 7 / span 2; grid-row: 1; }
+.calendar .door[data-day='2'] { grid-column: 5 / span 2; grid-row: 2; }
+.calendar .door[data-day='3'] { grid-column: 7 / span 2; grid-row: 2; }
+.calendar .door[data-day='4'] { grid-column: 9 / span 2; grid-row: 2; }
+.calendar .door[data-day='5'] { grid-column: 3 / span 2; grid-row: 3; }
+.calendar .door[data-day='6'] { grid-column: 5 / span 2; grid-row: 3; }
+.calendar .door[data-day='7'] { grid-column: 7 / span 2; grid-row: 3; }
+.calendar .door[data-day='8'] { grid-column: 9 / span 2; grid-row: 3; }
+.calendar .door[data-day='9'] { grid-column: 11 / span 2; grid-row: 3; }
+.calendar .door[data-day='10'] { grid-column: 2 / span 2; grid-row: 4; }
+.calendar .door[data-day='11'] { grid-column: 4 / span 2; grid-row: 4; }
+.calendar .door[data-day='12'] { grid-column: 6 / span 2; grid-row: 4; }
+.calendar .door[data-day='13'] { grid-column: 8 / span 2; grid-row: 4; }
+.calendar .door[data-day='14'] { grid-column: 10 / span 2; grid-row: 4; }
+.calendar .door[data-day='15'] { grid-column: 12 / span 2; grid-row: 4; }
+.calendar .door[data-day='16'] { grid-column: 1 / span 2; grid-row: 5; }
+.calendar .door[data-day='17'] { grid-column: 3 / span 2; grid-row: 5; }
+.calendar .door[data-day='18'] { grid-column: 5 / span 2; grid-row: 5; }
+.calendar .door[data-day='19'] { grid-column: 7 / span 2; grid-row: 5; }
+.calendar .door[data-day='20'] { grid-column: 9 / span 2; grid-row: 5; }
+.calendar .door[data-day='21'] { grid-column: 11 / span 2; grid-row: 5; }
+.calendar .door[data-day='22'] { grid-column: 13 / span 2; grid-row: 5; }
+.calendar .door[data-day='23'] { grid-column: 7 / span 2; grid-row: 6; }
+.calendar .door[data-day='24'] { grid-column: 7 / span 2; grid-row: 7; }
