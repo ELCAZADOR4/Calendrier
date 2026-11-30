@@ -1,47 +1,19 @@
 'use strict';
 const YEAR = 2026;
 const TIME_ZONE = 'Europe/Paris';
-const gifts = [
- ['💌','Pour toi, Lily','Mon amour, je voulais que chaque matin de décembre te réserve un petit sourire. Vingt-quatre surprises, pour te rappeler que je pense à toi.'],
- ['🍫','Le trésor chocolaté','Aujourd’hui, une petite douceur au chocolat noir t’attend… ou un bon pour partager un carré de chocolat ensemble, si on en a à la maison.'],
- ['📸','Notre Ardèche','Notre balade en canoë en Ardèche : deux pagaies, un bateau et nous deux au milieu des rapides. J’ai envie de revivre encore plein d’aventures comme celle-ci avec toi. Même quand on rame, on est dans le même bateau ! 💙', {type:'photo',file:'ardeche.jpg',alt:'Notre souvenir en Ardèche'}],
- ['🧠','Connais-tu notre histoire ?','Trois petites questions sur nous. À toi de jouer !',{type:'quiz',questions:[['Quel jour a commencé notre histoire ?',['14 juin','14 juillet','24 juin'],0],['Où avons-nous passé des vacances ?',['En Bretagne','En Ardèche','En Alsace'],1],['Quelle gourmandise te ressemble le plus ?',['Chocolat blanc','Caramels','Chocolat noir'],2]]}],
- ['💙','Un petit cœur bleu','Si je pouvais mettre un peu de couleur dans toutes tes journées, je choisirais du bleu, juste pour toi.'],
- ['🧩','Énigme de décembre','Je tombe sans me faire mal, je suis froide et je fonds dans ta main. Qui suis-je ?',{type:'riddle',answers:['neige','la neige','flocon','un flocon','flocon de neige'],hint:'On en rêve souvent à Noël.'}],
- ['🎟️','Bon pour un massage','Un bon fait maison, valable quand tu le souhaites, pour un moment de détente. Aucun délai d’expiration !',{type:'coupon',label:'Un massage pour Lily'}],
- ['💫','Notre capsule temporelle','Imagine-nous dans un an. Écris un petit mot pour nos futurs nous : un rêve, une envie, une promesse ou un souvenir que tu veux garder. On pourra le relire ensemble à Noël prochain.',{type:'capsule'}],
- ['🎮','Le memory de Noël','Retrouve les quatre paires de symboles qui nous ressemblent.',{type:'memory'}],
- ['✉️','Une lettre à garder','Une vraie petite lettre écrite à la main, rien que pour toi. Réclame-la quand on se retrouve.'],
- ['🎄','Le choix de Lily','Tu choisis notre prochain film de Noël. Je m’occupe de préparer un petit coin confortable pour nous deux.'],
- ['🔐','Le code secret','Deux chiffres pour le jour, deux pour le mois de notre rencontre amoureuse. Quel code ouvre mon cœur ?',{type:'riddle',answers:['1406'],hint:'JJMM, sans espace.'}],
- ['📸','Toi et moi','Une photo de nous deux, juste pour se rappeler combien les moments simples comptent.',{type:'photo',file:'nous.jpg',alt:'Lily et moi'}],
- ['❤️','18 mois avec toi','Lily, le 14 juin 2025, notre histoire a commencé. Aujourd’hui, cela fait un an et demi que nous sommes ensemble. Merci pour les moments qu’on partage, les vacances, les rires et toutes les petites choses du quotidien. Cette photo de nous à la plage me rappelle combien j’aime ces moments à deux. J’ai hâte de retrouver le soleil, la mer et surtout toi, été après été. Joyeux 18 mois, mon amour. Je t’aime.',{type:'photo',file:'plage.jpg',alt:'Notre souvenir ensemble à la plage'}],
- ['❄️','Attrape les flocons','Attrape huit flocons avant la fin du compte à rebours. Un petit défi de Noël pour toi !',{type:'catch'}],
- ['🫙','Le bocal des petits mots','Un petit bocal ou une enveloppe de mots doux faits maison. Tu pourras en piocher un quand tu en auras envie.'],
- ['🌅','Notre prochain été','Imagine une journée d’été parfaite à deux : plage, soleil, balade et zéro obligation. On la note dans notre liste de choses à faire ensemble.'],
- ['💬','Le quiz de Lily','Encore trois questions, juste pour sourire.',{type:'quiz',questions:[['Quelle est ta couleur préférée ?',['Rouge','Bleu','Vert'],1],['Quel endroit évoque le mieux notre été ?',['La plage','La patinoire','Le désert'],0],['Combien de mois avons-nous fêtés le 14 décembre 2026 ?',['12','18','24'],1]]}],
- ['🎟️','Bon pour une soirée à deux','Une soirée sans téléphone, avec un film ou un jeu de ton choix, et du temps juste pour nous.',{type:'coupon',label:'Une soirée rien qu’à nous'}],
- ['🧩','Une devinette pour toi','Plus on en partage, plus il y en a. Ça ne s’achète pas et ça peut durer toute une vie. Qu’est-ce que c’est ?',{type:'riddle',answers:['amour','l’amour'],hint:'Ce qui nous unit, toi et moi.'}],
- ['🎨','Un petit cadeau fait main','Un marque-page bleu, fabriqué avec du papier que j’ai déjà à la maison, avec un mot doux écrit au dos.'],
- ['😂','Les dossiers de Lily','Il y a les photos romantiques… et puis il y a les dossiers ! Même dans les lendemains de soirée les plus improbables, tu restes ma Lily. Je t’aime, même en mode survie. 💙',{type:'photo',file:'souvenir.jpg',alt:'Un souvenir drôle sur le canapé'}],
- ['⭐','Une promesse pour 2027','Continuer à faire des choses ensemble, découvrir de nouveaux endroits et profiter des petits moments, même quand les journées sont chargées.'],
- ['🎁','Joyeux Noël, ma Lily','Vingt-quatre cases plus tard, il me reste encore tellement de choses à te dire. Merci d’être à mes côtés. J’espère que ce petit calendrier t’a fait sourire. Je t’aime et j’ai hâte de vivre la suite de notre histoire avec toi. Joyeux Noël !',{type:'photo',file:'noel.jpg',alt:'Notre photo de Noël'}]
-];
+let serverDate = 0;
 const order = [7,18,3,14,22,1,11,9,20,5,16,2,23,12,8,19,4,15,21,6,13,10,17,24];
 const $ = s=>document.querySelector(s);
 const calendar = $('#calendar'), dialog = $('#giftDialog');
 const key = 'avent-lily-'+YEAR;
 let opened = new Set();
 try {const saved=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(saved))opened=new Set(saved.filter(d=>Number.isInteger(d)&&d>=1&&d<=24));}catch{}
-function today(now=new Date()){
- const parts=Object.fromEntries(new Intl.DateTimeFormat('fr-FR',{timeZone:TIME_ZONE,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).map(p=>[p.type,p.value]));
- return Number(parts.year)*10000+Number(parts.month)*100+Number(parts.day);
-}
+function today(){return serverDate;}
 function available(day, date=today()){return date >= YEAR*10000+1200+day;}
 function render(){
  const date=today();
  const currentOpen=[...opened].filter(d=>available(d,date)).length;
- const allowed=gifts.filter((_,i)=>available(i+1,date)).length;
+ const allowed=order.filter(d=>available(d,date)).length;
  $('#status').textContent=allowed===0?'Rendez-vous le 1er décembre !':allowed===24?'Joyeuses fêtes !':allowed+' surprise'+(allowed>1?'s':'')+' disponible'+(allowed>1?'s':'');
  $('#progressText').textContent=currentOpen+' / 24';$('#progress').style.width=(currentOpen/24*100)+'%';$('.track').setAttribute('aria-valuenow',currentOpen);
  for(const button of calendar.children){const d=Number(button.dataset.day), unlocked=available(d,date), seen=unlocked&&opened.has(d);button.className='door '+(seen?'opened':unlocked?'available':'locked')+(d===24?' final':'');button.querySelector('.symbol').textContent=seen?'♡':unlocked?'🎁':'🔒';button.querySelector('small').textContent=seen?'Ouverte':unlocked?'À découvrir':'À venir';button.setAttribute('aria-label',d+' décembre, '+(seen?'ouverte':unlocked?'disponible':'verrouillée'));}
@@ -92,12 +64,25 @@ function renderExtra(extra){
   root.append(arena,feedback,gameButton('Commencer / Rejouer',()=>{stopGame();score=0;seconds=20;arena.replaceChildren(flake);move();update();gameTimer=setInterval(()=>{seconds--;update();if(seconds<=0){stopGame();arena.replaceChildren();feedback.textContent='Temps écoulé ! Tu peux réessayer.';}},1000);}));feedback.textContent='Appuie sur commencer.';
  }
 }
-function openGift(day){
- if(!available(day)){ $('#note').textContent='Encore un peu de patience ! Cette surprise sera disponible le '+day+' décembre à minuit (heure de Paris).';render();return; }
- $('#note').textContent='';const [icon,title,message,extra]=gifts[day-1];$('#giftIcon').textContent=icon;$('#giftTitle').textContent=title;$('#giftMessage').textContent=message;$('#giftDate').textContent=day+' DÉCEMBRE '+YEAR;
- renderExtra(extra);opened.add(day);try{localStorage.setItem(key,JSON.stringify([...opened]));}catch{}render();dialog.showModal();
+async function refresh(){
+ try{const response=await fetch('/api/status',{cache:'no-store'});if(response.status===401){location.replace('/login');return;}if(!response.ok)throw Error();serverDate=(await response.json()).date;render();}
+ catch{ $('#note').textContent='Connexion indisponible. Réessaie dans un instant.'; }
+}
+let loadingGift=false;
+async function openGift(day){
+ if(loadingGift||dialog.open)return;loadingGift=true;
+ try{
+  const response=await fetch('/api/gift/'+day,{cache:'no-store'});
+  if(response.status===401){location.replace('/login');return;}
+  if(response.status===403){const payload=await response.json();serverDate=payload.date;$('#note').textContent='Encore un peu de patience ! Cette surprise sera disponible le '+day+' décembre à minuit (heure de Paris).';render();return;}
+  if(!response.ok)throw Error();
+  const payload=await response.json();serverDate=payload.date;
+  $('#note').textContent='';const [icon,title,message,extra]=payload.gift;
+  $('#giftIcon').textContent=icon;$('#giftTitle').textContent=title;$('#giftMessage').textContent=message;$('#giftDate').textContent=day+' DÉCEMBRE '+YEAR;
+  renderExtra(extra);opened.add(day);try{localStorage.setItem(key,JSON.stringify([...opened]));}catch{}render();dialog.showModal();
+ }catch{$('#note').textContent='Connexion indisponible. Réessaie dans un instant.';}finally{loadingGift=false;}
 }
 dialog.addEventListener('close',stopGame);
 $('.close').addEventListener('click',()=>dialog.close());$('.action').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){for(let i=0;i<24;i++){const f=document.createElement('span');f.className='flake';f.textContent=i%3===0?'✦':'·';f.style.cssText='left:'+Math.random()*100+'%;font-size:'+(8+Math.random()*10)+'px;animation-duration:'+(9+Math.random()*15)+'s;animation-delay:-'+Math.random()*20+'s';$('.snow').append(f);}}
-render();setInterval(render,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)render();});
+render();refresh();setInterval(refresh,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
