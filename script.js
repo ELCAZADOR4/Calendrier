@@ -5,7 +5,7 @@ const gifts = [
   [
     "💌",
     "Pour toi, Lily",
-    "Mon amour, je voulais que chaque matin de décembre te réserve un petit sourire. Vingt-quatre surprises, pour te rappeler que je pense à toi."
+    "Mon amour, je voulais que chaque matin de décembre te réserve un petit sourire. Vingt-quatre surprises, pour te rappeler que je pense à toi. Et pour commencer ce calendrier, en plus de ce petit mot, tu as droit à un gros câlin de ma part. ❤️"
   ],
   [
     "🍫",
