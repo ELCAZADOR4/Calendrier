@@ -10,7 +10,7 @@ const gifts = [
   [
     "🍫",
     "Le trésor chocolaté",
-    "Aujourd’hui, une petite douceur au chocolat noir t’attend… ou un bon pour partager un carré de chocolat ensemble, si on en a à la maison."
+    "Une bonne tablette de chocolat t’attend à la maison. 🍫"
   ],
   [
     "🛶",
