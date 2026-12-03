@@ -13,10 +13,10 @@ const gifts = [
     "Une bonne tablette de chocolat t’attend à la maison. 🍫"
   ],
   [
-    "🛶",
-    "Notre aventure en Ardèche",
-    "Deux pagaies, un canoë et nous deux au milieu des rapides. J’ai envie de revivre encore plein d’aventures comme celle-ci avec toi. Même quand on rame, on est dans le même bateau ! 💙"
-  ],
+    "💌",
+    "Trois choses que j’aime chez toi",
+    "Ton sourire, nos moments de complicité et ta façon de rendre les moments les plus simples inoubliables."
+],
   [
     "🧠",
     "Connais-tu notre histoire ?",
