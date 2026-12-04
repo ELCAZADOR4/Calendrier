@@ -20,7 +20,7 @@ const gifts = [
   [
     "🧠",
     "Connais-tu notre histoire ?",
-    "Sept petites questions sur nous et sur moi. À toi de jouer, mon amour !",
+    "Sept petites questions sur nous et sur moi. À toi de jouer, mon amour ! Chaque bonne réponse te fait gagner un bisou de ma part. 💋",
     {
       "type": "quiz",
       "questions": [
@@ -88,7 +88,8 @@ const gifts = [
           ],
           1
         ]
-      ]
+      ],
+      "reward": "kisses"
     }
   ],
   [
@@ -310,7 +311,7 @@ function renderExtra(extra){
  }
  if(extra.type==='quiz'){
   let i=0,score=0;const question=element('h3');const options=element('div','','game-options');root.append(question,options,feedback);
-  function next(){options.replaceChildren();feedback.textContent='';if(i===extra.questions.length){question.textContent='Score : '+score+' / '+i;feedback.textContent='Bien joué, mon amour ! ♡';options.append(gameButton('Rejouer',()=>{i=0;score=0;next();}));return;}
+  function next(){options.replaceChildren();feedback.textContent='';if(i===extra.questions.length){question.textContent='Score : '+score+' / '+i;feedback.textContent=extra.reward==='kisses' ? 'Tu as gagné '+score+' bisou'+(score>1?'s':'')+' de ma part ! '+(score>0?'💋'.repeat(score):'♡') : 'Bien joué, mon amour ! ♡';options.append(gameButton('Rejouer',()=>{i=0;score=0;next();}));return;}
    const [q,choices,correct]=extra.questions[i];question.textContent=(i+1)+' / '+extra.questions.length+' · '+q;
    choices.forEach((choice,k)=>options.append(gameButton(choice,()=>{if(k===correct)score++;[...options.children].forEach(b=>b.disabled=true);feedback.textContent=k===correct?'Bonne réponse ! ♡':'La bonne réponse était : '+choices[correct];options.append(gameButton('Continuer',()=>{i++;next();}));})));
   }next();return;
