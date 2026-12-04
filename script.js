@@ -56,7 +56,8 @@ const gifts = [
           [
             "Au cinéma",
             "Chez moi",
-            "Au restaurant"
+            "Au restaurant",
+            "À la plage"
           ],
           1
         ],
