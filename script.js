@@ -16,11 +16,11 @@ const gifts = [
     "💌",
     "Trois choses que j’aime chez toi",
     "Ton sourire, nos moments de complicité et ta façon de rendre les moments les plus simples inoubliables."
-],
+  ],
   [
     "🧠",
     "Connais-tu notre histoire ?",
-    "Trois petites questions sur nous. À toi de jouer !",
+    "Sept petites questions sur nous et sur moi. À toi de jouer, mon amour !",
     {
       "type": "quiz",
       "questions": [
@@ -50,6 +50,42 @@ const gifts = [
             "Chocolat noir"
           ],
           2
+        ],
+        [
+          "Où avons-nous eu notre premier rendez-vous ?",
+          [
+            "Au cinéma",
+            "Chez moi",
+            "Au restaurant"
+          ],
+          1
+        ],
+        [
+          "Quelle est ma couleur préférée ?",
+          [
+            "Bleu",
+            "Vert",
+            "Rouge"
+          ],
+          0
+        ],
+        [
+          "Quel sport est-ce que je pratique ?",
+          [
+            "Basketball",
+            "Football",
+            "Handball"
+          ],
+          2
+        ],
+        [
+          "Quel sport ai-je pratiqué avant le handball ?",
+          [
+            "Tennis",
+            "Multisport",
+            "Natation"
+          ],
+          1
         ]
       ]
     }
