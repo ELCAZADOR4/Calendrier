@@ -93,9 +93,13 @@ const gifts = [
     }
   ],
   [
-    "💙",
-    "Un petit cœur bleu",
-    "Si je pouvais mettre un peu de couleur dans toutes tes journées, je choisirais du bleu, juste pour toi."
+    "🥞",
+    "Un petit-déjeuner au lit",
+    "Tu as gagné un bon pour un petit-déjeuner au lit préparé par mes soins.",
+    {
+      "type": "coupon",
+      "label": "Un petit-déjeuner au lit pour Lily"
+    }
   ],
   [
     "🧩",
