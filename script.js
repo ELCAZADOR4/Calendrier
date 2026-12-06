@@ -114,7 +114,8 @@ const gifts = [
         "un flocon",
         "flocon de neige"
       ],
-      "hint": "On en rêve souvent à Noël."
+      "hint": "On en rêve souvent à Noël.",
+      "success": "Bravo Lily ! Tu as trouvé ! Tu gagnes une nouvelle tablette de chocolat ! 🍫"
     }
   ],
   [
@@ -311,7 +312,7 @@ function renderExtra(extra){
  if(extra.type==='riddle'){
   const form=element('form','','riddle');const input=element('input');input.placeholder='Ta réponse…';input.setAttribute('aria-label','Ta réponse');input.required=true;
   const submit=element('button','Valider','game-button');submit.type='submit';
-  form.append(input,submit);form.addEventListener('submit',e=>{e.preventDefault();feedback.textContent=extra.answers.some(a=>normalize(a)===normalize(input.value))?'Bravo Lily ! Tu as trouvé ♡':'Pas encore… Indice : '+extra.hint;});root.append(form,feedback);return;
+  form.append(input,submit);form.addEventListener('submit',e=>{e.preventDefault();feedback.textContent=extra.answers.some(a=>normalize(a)===normalize(input.value))?(extra.success || 'Bravo Lily ! Tu as trouvé ♡'):'Pas encore… Indice : '+extra.hint;});root.append(form,feedback);return;
  }
  if(extra.type==='quiz'){
   let i=0,score=0;const question=element('h3');const options=element('div','','game-options');root.append(question,options,feedback);
