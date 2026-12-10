@@ -144,9 +144,13 @@ const gifts = [
     }
   ],
   [
-    "✉️",
-    "Une lettre à garder",
-    "Une vraie petite lettre écrite à la main, rien que pour toi. Réclame-la quand on se retrouve."
+    "🕯️",
+    "Un dîner en tête-à-tête",
+    "Tu as gagné un dîner en tête-à-tête avec moi. Une soirée rien que tous les deux, pour profiter l’un de l’autre. ❤️",
+    {
+      "type": "coupon",
+      "label": "Un dîner en tête-à-tête pour Lily"
+    }
   ],
   [
     "🎄",
